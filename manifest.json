@@ -1,0 +1,9 @@
+{
+  "name": "EDU PLAY - Belajar Sambil Bermain",
+  "short_name": "EDU PLAY",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f9fc",
+  "theme_color": "#172c50",
+  "icons": []
+}

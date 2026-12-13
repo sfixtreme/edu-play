@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172c50">
+<title>EDU PLAY — Belajar Sambil Bermain</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="EDU PLAY utama"><span class="brand-mark">EP</span><span>EDU <b>PLAY</b><small>Belajar sambil bermain</small></span></a>
+  <nav><a href="#subjects">Subjek</a><a href="#games">Permainan</a><a href="#progress">Pencapaian</a></nav>
+  <button class="sound-toggle" id="soundToggle" aria-label="Bunyi">♫ Bunyi: ON</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">PLATFORM PERMAINAN PENDIDIKAN</span>
+    <h1>Belajar jadi<br><em>lebih menyeronokkan!</em></h1>
+    <p>Pilih subjek, pilih permainan dan mula cabaran. Tiada akaun diperlukan.</p>
+    <a class="primary-btn" href="#games">Mula bermain <span>→</span></a>
+    <div class="hero-stats"><div><b>12</b><small>Jenis permainan</small></div><div><b>6</b><small>Tahun persekolahan</small></div><div><b>100%</b><small>Percuma</small></div></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="book">📚</div><div class="pencil">✏️</div><div class="star star1">✦</div><div class="star star2">✦</div><div class="bubble">JOM<br>BELAJAR!</div></div>
+</section>
+
+<section class="quickbar">
+  <label>Tahun:
+    <select id="yearFilter"><option value="all">Semua Tahun</option><option>Tahun 1</option><option>Tahun 2</option><option>Tahun 3</option><option>Tahun 4</option><option>Tahun 5</option><option>Tahun 6</option></select>
+  </label>
+  <label>Subjek:
+    <select id="subjectFilter"><option value="all">Semua Subjek</option><option>Bahasa Melayu</option><option>English</option><option>Matematik</option><option>Sains</option><option>Sejarah</option><option>Pengetahuan Am</option></select>
+  </label>
+  <span class="offline-note">● Boleh dimainkan tanpa login</span>
+</section>
+
+<section id="subjects" class="section">
+  <div class="section-heading"><div><span class="eyebrow">PILIH BIDANG</span><h2>Teroka subjek</h2></div><p>Belajar mengikut minat dan tahap sendiri.</p></div>
+  <div class="subject-grid">
+    <button class="subject-card active" data-subject="all"><span>🌈</span><b>Semua</b></button>
+    <button class="subject-card" data-subject="Bahasa Melayu"><span>📖</span><b>Bahasa Melayu</b></button>
+    <button class="subject-card" data-subject="English"><span>🔤</span><b>English</b></button>
+    <button class="subject-card" data-subject="Matematik"><span>➗</span><b>Matematik</b></button>
+    <button class="subject-card" data-subject="Sains"><span>🧪</span><b>Sains</b></button>
+    <button class="subject-card" data-subject="Sejarah"><span>🏛️</span><b>Sejarah</b></button>
+    <button class="subject-card" data-subject="Pengetahuan Am"><span>🌍</span><b>Pengetahuan Am</b></button>
+  </div>
+</section>
+
+<section id="games" class="section">
+  <div class="section-heading"><div><span class="eyebrow">GAME LIBRARY</span><h2>Pilih permainan</h2></div><span class="result-count" id="resultCount">12 permainan</span></div>
+  <div class="game-grid" id="gameGrid"></div>
+</section>
+
+<section id="progress" class="section progress-section">
+  <div class="section-heading"><div><span class="eyebrow">KEMAJUAN ANDA</span><h2>Koleksi pencapaian</h2></div><button class="text-btn" id="resetProgress">Reset rekod</button></div>
+  <div class="progress-grid">
+    <div class="progress-card"><span>⭐</span><div><b id="totalStars">0</b><small>Jumlah bintang</small></div></div>
+    <div class="progress-card"><span>🎮</span><div><b id="gamesPlayed">0</b><small>Permainan selesai</small></div></div>
+    <div class="progress-card"><span>🏆</span><div><b id="bestScore">0%</b><small>Skor terbaik</small></div></div>
+  </div>
+  <p class="privacy-note">Rekod disimpan dalam pelayar pada peranti ini sahaja. Ia tidak dihantar ke pelayan dan tidak diselaraskan antara peranti.</p>
+</section>
+</main>
+<footer><b>EDU PLAY</b><span>Belajar • Bermain • Teroka</span><small>Versi percubaan 1.0 · Dibina untuk pembelajaran sekolah rendah</small></footer>
+
+<div class="modal hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+  <div class="game-panel">
+    <div class="game-top"><div><span class="eyebrow" id="gameCategory">PERMAINAN</span><h2 id="gameTitle">Game</h2></div><button class="close-btn" id="closeGame" aria-label="Tutup">×</button></div>
+    <div class="game-meta"><span id="gameYear">Tahun 1–6</span><span id="questionProgress">Soalan 1/5</span><span id="gameScore">⭐ 0</span></div>
+    <div class="progress-track"><div id="progressFill"></div></div>
+    <div id="gameContent" class="game-content"></div>
+    <div class="game-actions"><button class="secondary-btn" id="quitGame">Keluar</button><button class="primary-btn" id="nextQuestion" disabled>Semak jawapan</button></div>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
